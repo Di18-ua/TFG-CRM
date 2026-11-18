@@ -1,0 +1,2 @@
+-- Esquema de la base de datos del CRM (MySQL 8)
+-- Tablas: usuario, empresa, contacto, oportunidad, interaccion
