@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, redirect, url_for
 
 from config import Config
 
@@ -12,14 +12,15 @@ def create_app():
 
     # Los blueprints se registran aquí según se vayan implementando:
     # from . import empresas, contactos, oportunidades, interacciones
-    from . import auth, contactos, empresas
+    from . import auth, contactos, empresas, oportunidades
     app.register_blueprint(auth.bp)
     app.register_blueprint(empresas.bp)
     app.register_blueprint(contactos.bp)
+    app.register_blueprint(oportunidades.bp)
 
     @app.route("/")
     @auth.login_required
     def index():
-        return "CRM en construcción"
+        return redirect(url_for("oportunidades.pipeline"))
 
     return app

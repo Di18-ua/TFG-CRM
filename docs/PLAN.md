@@ -41,11 +41,11 @@ Reglas: un commit por requisito, mensajes en español con prefijo `feat:`, `fix:
 - [x] 2.7 Eliminar contacto (UC16)
 
 ## Iteración 4 · Oportunidades (RSW 3.1–3.5)
-- [ ] 3.1 Crear oportunidad (UC9)
-- [ ] 3.2 Ver pipeline (UC10)
-- [ ] 3.3 Cambiar de etapa (UC11)
-- [ ] 3.4 Editar oportunidad (UC12)
-- [ ] 3.5 Eliminar oportunidad (UC17)
+- [x] 3.1 Crear oportunidad (UC9)
+- [x] 3.2 Ver pipeline (UC10)
+- [x] 3.3 Cambiar de etapa (UC11)
+- [x] 3.4 Editar oportunidad (UC12)
+- [x] 3.5 Eliminar oportunidad (UC17)
 
 ## Iteración 5 · Interacciones (RSW 4.1–4.3)
 - [ ] 4.1 Registrar interacción (UC13)

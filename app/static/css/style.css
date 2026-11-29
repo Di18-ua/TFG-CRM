@@ -16,3 +16,10 @@ textarea { display: block; width: 100%; max-width: 480px; margin-top: 4px; }
 .busqueda { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .busqueda input { margin: 0; }
 .peligro { background: #b3261e; color: #fff; border: 0; border-radius: 4px; }
+select { padding: 4px; margin-top: 4px; }
+.pipeline { display: flex; gap: 12px; overflow-x: auto; align-items: flex-start; }
+.columna { min-width: 190px; flex: 1; background: #f3f4f6; border-radius: 6px; padding: 8px; }
+.columna h2 { font-size: 1rem; margin: 0; }
+.total { margin: 2px 0 8px; color: #555; font-size: .85rem; }
+.tarjeta { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 8px; margin-bottom: 8px; font-size: .9rem; }
+.tarjeta form { margin: 6px 0; }

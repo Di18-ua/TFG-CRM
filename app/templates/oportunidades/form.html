@@ -1,2 +1,28 @@
 {% extends "base.html" %}
-{% block content %}{% endblock %}
+{% block title %}{{ 'Editar' if op else 'Nueva' }} oportunidad{% endblock %}
+{% block content %}
+<h1>{{ 'Editar' if op else 'Nueva' }} oportunidad</h1>
+<form method="post">
+  <label>Título * <input name="titulo" value="{{ op.titulo if op else '' }}" required></label>
+  <label>Empresa *
+    <select name="empresa_id" {{ 'disabled' if op }} required>
+      <option value="">— elige —</option>
+      {% for e in empresas %}
+      <option value="{{ e.id }}" {{ 'selected' if e.id == empresa_sel }}>{{ e.nombre }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Importe (€) <input name="importe" type="number" step="0.01" min="0" value="{{ op.importe if op else 0 }}"></label>
+  {% if op %}
+  <label>Etapa
+    <select name="etapa">
+      {% for e in etapas %}<option value="{{ e }}" {{ 'selected' if e == op.etapa }}>{{ nombres[e] }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <label>Notas <textarea name="notas" rows="4">{{ (op.notas or '') if op else '' }}</textarea></label>
+  <button type="submit">Guardar</button>
+  <a href="{{ url_for('oportunidades.pipeline') }}">Cancelar</a>
+</form>
+{% if not empresas %}<p>Primero <a href="{{ url_for('empresas.nueva') }}">crea una empresa</a>.</p>{% endif %}
+{% endblock %}

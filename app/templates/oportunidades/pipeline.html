@@ -1,2 +1,31 @@
 {% extends "base.html" %}
-{% block content %}{% endblock %}
+{% block title %}Pipeline{% endblock %}
+{% block content %}
+<h1>Pipeline de oportunidades</h1>
+<p><a href="{{ url_for('oportunidades.nueva') }}">+ Nueva oportunidad</a></p>
+<div class="pipeline">
+  {% for etapa in etapas %}
+  <section class="columna">
+    <h2>{{ nombres[etapa] }}</h2>
+    <p class="total">{{ columnas[etapa].oportunidades|length }} · {{ '%.2f'|format(columnas[etapa].total) }} €</p>
+    {% for o in columnas[etapa].oportunidades %}
+    <article class="tarjeta">
+      <strong>{{ o.titulo }}</strong><br>
+      <a href="{{ url_for('empresas.detalle', empresa_id=o.empresa_id) }}">{{ o.empresa }}</a><br>
+      {{ '%.2f'|format(o.importe) }} €
+      <form method="post" action="{{ url_for('oportunidades.cambiar_etapa', oportunidad_id=o.id) }}">
+        <select name="etapa" onchange="this.form.submit()">
+          {% for e in etapas %}<option value="{{ e }}" {{ 'selected' if e == o.etapa }}>{{ nombres[e] }}</option>{% endfor %}
+        </select>
+      </form>
+      <a href="{{ url_for('oportunidades.editar', oportunidad_id=o.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('oportunidades.eliminar', oportunidad_id=o.id) }}" style="display:inline"
+            onsubmit="return confirm('¿Eliminar esta oportunidad?');">
+        <button type="submit" class="peligro">Eliminar</button>
+      </form>
+    </article>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
