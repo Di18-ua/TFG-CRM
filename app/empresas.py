@@ -63,8 +63,12 @@ def detalle(empresa_id):
     empresa = obtener_empresa(empresa_id)
     contactos = query("SELECT * FROM contacto WHERE empresa_id = %s "
                       "ORDER BY nombre", (empresa_id,))
+    interacciones = query(
+        "SELECT i.*, c.nombre AS contacto FROM interaccion i "
+        "LEFT JOIN contacto c ON c.id = i.contacto_id "
+        "WHERE i.empresa_id = %s ORDER BY i.fecha DESC, i.id DESC", (empresa_id,))
     return render_template("empresas/detalle.html", empresa=empresa,
-                           contactos=contactos)
+                           contactos=contactos, interacciones=interacciones)
 
 
 @bp.route("/<int:empresa_id>/editar", methods=("GET", "POST"))

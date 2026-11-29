@@ -1,2 +1,22 @@
 {% extends "base.html" %}
-{% block content %}{% endblock %}
+{% block title %}Nueva interacción{% endblock %}
+{% block content %}
+<h1>Nueva interacción · {{ empresa.nombre }}</h1>
+<form method="post">
+  <label>Tipo *
+    <select name="tipo" required>
+      {% for k, v in tipos.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Fecha * <input type="date" name="fecha" value="{{ hoy }}" required></label>
+  <label>Contacto (opcional)
+    <select name="contacto_id">
+      <option value="">— ninguno —</option>
+      {% for c in contactos %}<option value="{{ c.id }}">{{ c.nombre }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Descripción * <textarea name="descripcion" rows="4" required></textarea></label>
+  <button type="submit">Guardar</button>
+  <a href="{{ url_for('empresas.detalle', empresa_id=empresa.id) }}">Cancelar</a>
+</form>
+{% endblock %}

@@ -32,6 +32,28 @@
 {% endif %}
 <p><a href="{{ url_for('contactos.nuevo', empresa_id=empresa.id) }}">+ Nuevo contacto</a></p>
 
+<h2>Historial de interacciones</h2>
+{% if interacciones %}
+<table>
+  <tr><th>Fecha</th><th>Tipo</th><th>Contacto</th><th>Descripción</th><th></th></tr>
+  {% for i in interacciones %}
+  <tr>
+    <td>{{ i.fecha.strftime('%d/%m/%Y') }}</td><td>{{ i.tipo|capitalize }}</td>
+    <td>{{ i.contacto or '—' }}</td><td>{{ i.descripcion }}</td>
+    <td>
+      <form method="post" action="{{ url_for('interacciones.eliminar', interaccion_id=i.id) }}" style="display:inline"
+            onsubmit="return confirm('¿Eliminar esta interacción?');">
+        <button type="submit" class="peligro">Eliminar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Todavía no hay interacciones registradas.</p>
+{% endif %}
+<p><a href="{{ url_for('interacciones.nueva', empresa_id=empresa.id) }}">+ Nueva interacción</a></p>
+
 <hr>
 <form method="post" action="{{ url_for('empresas.eliminar', empresa_id=empresa.id) }}"
       onsubmit="return confirm('Se eliminará la empresa y todos sus contactos, oportunidades e interacciones. ¿Continuar?');">

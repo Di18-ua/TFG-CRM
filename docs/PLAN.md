@@ -48,9 +48,9 @@ Reglas: un commit por requisito, mensajes en español con prefijo `feat:`, `fix:
 - [x] 3.5 Eliminar oportunidad (UC17)
 
 ## Iteración 5 · Interacciones (RSW 4.1–4.3)
-- [ ] 4.1 Registrar interacción (UC13)
-- [ ] 4.2 Consultar historial (UC14)
-- [ ] 4.3 Eliminar interacción (UC18)
+- [x] 4.1 Registrar interacción (UC13)
+- [x] 4.2 Consultar historial (UC14)
+- [x] 4.3 Eliminar interacción (UC18)
 
 ## Iteración 6 · Validación
 - [ ] Ejecutar todas las pruebas de aceptación del ERS y anotar resultados
