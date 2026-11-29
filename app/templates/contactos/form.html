@@ -1,2 +1,13 @@
 {% extends "base.html" %}
-{% block content %}{% endblock %}
+{% block title %}{{ 'Editar' if contacto else 'Nuevo' }} contacto{% endblock %}
+{% block content %}
+<h1>{{ 'Editar' if contacto else 'Nuevo' }} contacto · {{ empresa.nombre }}</h1>
+<form method="post">
+  <label>Nombre * <input name="nombre" value="{{ contacto.nombre if contacto else '' }}" required></label>
+  <label>Cargo <input name="cargo" value="{{ (contacto.cargo or '') if contacto else '' }}"></label>
+  <label>Correo <input type="email" name="email" value="{{ (contacto.email or '') if contacto else '' }}"></label>
+  <label>Teléfono <input name="telefono" value="{{ (contacto.telefono or '') if contacto else '' }}"></label>
+  <button type="submit">Guardar</button>
+  <a href="{{ url_for('empresas.detalle', empresa_id=empresa.id) }}">Cancelar</a>
+</form>
+{% endblock %}

@@ -10,6 +10,29 @@
   <a href="{{ url_for('empresas.editar', empresa_id=empresa.id) }}">Editar</a> ·
   <a href="{{ url_for('empresas.lista') }}">Volver al listado</a>
 </p>
+<h2>Contactos</h2>
+{% if contactos %}
+<table>
+  <tr><th>Nombre</th><th>Cargo</th><th>Correo</th><th>Teléfono</th><th></th></tr>
+  {% for c in contactos %}
+  <tr>
+    <td>{{ c.nombre }}</td><td>{{ c.cargo or '' }}</td><td>{{ c.email or '' }}</td><td>{{ c.telefono or '' }}</td>
+    <td>
+      <a href="{{ url_for('contactos.editar', contacto_id=c.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('contactos.eliminar', contacto_id=c.id) }}" style="display:inline"
+            onsubmit="return confirm('¿Eliminar este contacto?');">
+        <button type="submit" class="peligro">Eliminar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Esta empresa no tiene contactos todavía.</p>
+{% endif %}
+<p><a href="{{ url_for('contactos.nuevo', empresa_id=empresa.id) }}">+ Nuevo contacto</a></p>
+
+<hr>
 <form method="post" action="{{ url_for('empresas.eliminar', empresa_id=empresa.id) }}"
       onsubmit="return confirm('Se eliminará la empresa y todos sus contactos, oportunidades e interacciones. ¿Continuar?');">
   <button type="submit" class="peligro">Eliminar empresa</button>

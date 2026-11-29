@@ -36,9 +36,9 @@ Reglas: un commit por requisito, mensajes en español con prefijo `feat:`, `fix:
 - [x] 2.6 Eliminar empresa y sus datos en cascada (UC15)
 
 ## Iteración 3 · Contactos (RSW 2.4, 2.5 y 2.7)
-- [ ] 2.4 Crear contacto (UC7)
-- [ ] 2.5 Editar contacto (UC8)
-- [ ] 2.7 Eliminar contacto (UC16)
+- [x] 2.4 Crear contacto (UC7)
+- [x] 2.5 Editar contacto (UC8)
+- [x] 2.7 Eliminar contacto (UC16)
 
 ## Iteración 4 · Oportunidades (RSW 3.1–3.5)
 - [ ] 3.1 Crear oportunidad (UC9)
