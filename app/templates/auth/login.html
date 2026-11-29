@@ -1,2 +1,11 @@
 {% extends "base.html" %}
-{% block content %}{% endblock %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+<h1>Iniciar sesión</h1>
+<form method="post">
+  <label>Correo <input type="email" name="email" required></label>
+  <label>Contraseña <input type="password" name="password" required></label>
+  <button type="submit">Entrar</button>
+</form>
+<p>¿No tienes cuenta? <a href="{{ url_for('auth.registro') }}">Regístrate</a></p>
+{% endblock %}

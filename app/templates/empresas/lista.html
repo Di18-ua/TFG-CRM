@@ -1,2 +1,23 @@
 {% extends "base.html" %}
-{% block content %}{% endblock %}
+{% block title %}Empresas{% endblock %}
+{% block content %}
+<h1>Empresas</h1>
+<form method="get" class="busqueda">
+  <input name="q" value="{{ q }}" placeholder="Buscar por nombre o sector">
+  <button type="submit">Buscar</button>
+  <a href="{{ url_for('empresas.nueva') }}">+ Nueva empresa</a>
+</form>
+{% if empresas %}
+<table>
+  <tr><th>Nombre</th><th>Sector</th><th>Teléfono</th><th>Correo</th></tr>
+  {% for e in empresas %}
+  <tr>
+    <td><a href="{{ url_for('empresas.detalle', empresa_id=e.id) }}">{{ e.nombre }}</a></td>
+    <td>{{ e.sector or '' }}</td><td>{{ e.telefono or '' }}</td><td>{{ e.email or '' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No hay empresas{% if q %} que coincidan con la búsqueda{% endif %}.</p>
+{% endif %}
+{% endblock %}

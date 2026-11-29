@@ -1,2 +1,17 @@
 {% extends "base.html" %}
-{% block content %}{% endblock %}
+{% block title %}{{ empresa.nombre }}{% endblock %}
+{% block content %}
+<h1>{{ empresa.nombre }}</h1>
+<p><strong>Sector:</strong> {{ empresa.sector or '—' }}</p>
+<p><strong>Teléfono:</strong> {{ empresa.telefono or '—' }}</p>
+<p><strong>Correo:</strong> {{ empresa.email or '—' }}</p>
+<p><strong>Notas:</strong> {{ empresa.notas or '—' }}</p>
+<p>
+  <a href="{{ url_for('empresas.editar', empresa_id=empresa.id) }}">Editar</a> ·
+  <a href="{{ url_for('empresas.lista') }}">Volver al listado</a>
+</p>
+<form method="post" action="{{ url_for('empresas.eliminar', empresa_id=empresa.id) }}"
+      onsubmit="return confirm('Se eliminará la empresa y todos sus contactos, oportunidades e interacciones. ¿Continuar?');">
+  <button type="submit" class="peligro">Eliminar empresa</button>
+</form>
+{% endblock %}

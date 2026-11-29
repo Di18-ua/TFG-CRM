@@ -1,0 +1,5 @@
+<label>Nombre * <input name="nombre" value="{{ empresa.nombre if empresa else '' }}" required></label>
+<label>Sector <input name="sector" value="{{ (empresa.sector or '') if empresa else '' }}"></label>
+<label>Teléfono <input name="telefono" value="{{ (empresa.telefono or '') if empresa else '' }}"></label>
+<label>Correo <input type="email" name="email" value="{{ (empresa.email or '') if empresa else '' }}"></label>
+<label>Notas <textarea name="notas" rows="4">{{ (empresa.notas or '') if empresa else '' }}</textarea></label>

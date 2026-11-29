@@ -1,1 +1,18 @@
 /* Estilos del CRM */
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f5f7; color: #222; }
+.barra { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #1f3a5f; color: #fff; }
+.barra .logo { font-weight: bold; font-size: 1.2em; }
+.barra nav a { color: #fff; margin-left: 16px; text-decoration: none; }
+.barra nav a:hover { text-decoration: underline; }
+.contenido { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.mensaje { background: #e3f2e1; border: 1px solid #9bc89a; padding: 10px 14px; border-radius: 4px; }
+
+form label { display: block; margin-bottom: 12px; }
+form input { display: block; width: 100%; max-width: 320px; padding: 6px; margin-top: 4px; }
+button { padding: 8px 16px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #ddd; }
+textarea { display: block; width: 100%; max-width: 480px; margin-top: 4px; }
+.busqueda { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.busqueda input { margin: 0; }
+.peligro { background: #b3261e; color: #fff; border: 0; border-radius: 4px; }

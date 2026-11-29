@@ -1,2 +1,10 @@
 {% extends "base.html" %}
-{% block content %}{% endblock %}
+{% block title %}Editar empresa{% endblock %}
+{% block content %}
+<h1>Editar empresa</h1>
+<form method="post">
+  {% include "empresas/_form.html" %}
+  <button type="submit">Guardar cambios</button>
+  <a href="{{ url_for('empresas.detalle', empresa_id=empresa.id) }}">Cancelar</a>
+</form>
+{% endblock %}
