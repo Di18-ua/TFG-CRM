@@ -1,62 +1,124 @@
 {% extends "base.html" %}
 {% block title %}{{ empresa.nombre }}{% endblock %}
 {% block content %}
-<h1>{{ empresa.nombre }}</h1>
-<p><strong>Sector:</strong> {{ empresa.sector or '—' }}</p>
-<p><strong>Teléfono:</strong> {{ empresa.telefono or '—' }}</p>
-<p><strong>Correo:</strong> {{ empresa.email or '—' }}</p>
-<p><strong>Notas:</strong> {{ empresa.notas or '—' }}</p>
-<p>
-  <a href="{{ url_for('empresas.editar', empresa_id=empresa.id) }}">Editar</a> ·
-  <a href="{{ url_for('empresas.lista') }}">Volver al listado</a>
-</p>
-<h2>Contactos</h2>
-{% if contactos %}
-<table>
-  <tr><th>Nombre</th><th>Cargo</th><th>Correo</th><th>Teléfono</th><th></th></tr>
-  {% for c in contactos %}
-  <tr>
-    <td>{{ c.nombre }}</td><td>{{ c.cargo or '' }}</td><td>{{ c.email or '' }}</td><td>{{ c.telefono or '' }}</td>
-    <td>
-      <a href="{{ url_for('contactos.editar', contacto_id=c.id) }}">Editar</a>
-      <form method="post" action="{{ url_for('contactos.eliminar', contacto_id=c.id) }}" style="display:inline"
-            onsubmit="return confirm('¿Eliminar este contacto?');">
-        <button type="submit" class="peligro">Eliminar</button>
-      </form>
-    </td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}
-<p>Esta empresa no tiene contactos todavía.</p>
-{% endif %}
-<p><a href="{{ url_for('contactos.nuevo', empresa_id=empresa.id) }}">+ Nuevo contacto</a></p>
+<p class="migas"><a href="{{ url_for('empresas.lista') }}">← Empresas</a></p>
 
-<h2>Historial de interacciones</h2>
-{% if interacciones %}
-<table>
-  <tr><th>Fecha</th><th>Tipo</th><th>Contacto</th><th>Descripción</th><th></th></tr>
-  {% for i in interacciones %}
-  <tr>
-    <td>{{ i.fecha.strftime('%d/%m/%Y') }}</td><td>{{ i.tipo|capitalize }}</td>
-    <td>{{ i.contacto or '—' }}</td><td>{{ i.descripcion }}</td>
-    <td>
-      <form method="post" action="{{ url_for('interacciones.eliminar', interaccion_id=i.id) }}" style="display:inline"
-            onsubmit="return confirm('¿Eliminar esta interacción?');">
-        <button type="submit" class="peligro">Eliminar</button>
-      </form>
-    </td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}
-<p>Todavía no hay interacciones registradas.</p>
-{% endif %}
-<p><a href="{{ url_for('interacciones.nueva', empresa_id=empresa.id) }}">+ Nueva interacción</a></p>
+<section class="ficha-cab">
+  <div class="ficha-avatar">{{ empresa.nombre[:1]|upper }}</div>
+  <div class="ficha-titulo">
+    <h1>{{ empresa.nombre }}</h1>
+    <div class="ficha-meta">
+      {% if empresa.sector %}<span class="etiqueta">{{ empresa.sector }}</span>{% endif %}
+      {% if empresa.telefono %}<a href="tel:{{ empresa.telefono }}">{{ empresa.telefono }}</a>{% endif %}
+      {% if empresa.email %}<a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>{% endif %}
+    </div>
+  </div>
+  <div class="acciones">
+    <a class="boton" href="{{ url_for('empresas.editar', empresa_id=empresa.id) }}">Editar</a>
+    <a class="boton primario" href="{{ url_for('oportunidades.nueva', empresa_id=empresa.id) }}">+ Oportunidad</a>
+  </div>
+</section>
 
-<hr>
-<form method="post" action="{{ url_for('empresas.eliminar', empresa_id=empresa.id) }}"
-      onsubmit="return confirm('Se eliminará la empresa y todos sus contactos, oportunidades e interacciones. ¿Continuar?');">
-  <button type="submit" class="peligro">Eliminar empresa</button>
-</form>
+<div class="ficha-grid">
+  <div class="ficha-principal">
+
+    <section class="panel panel-ops">
+      <header class="panel-cab">
+        <h2>Oportunidades <span class="contador">{{ oportunidades|length }}</span></h2>
+        <a class="boton pequeno" href="{{ url_for('oportunidades.nueva', empresa_id=empresa.id) }}">+ Nueva</a>
+      </header>
+      {% if oportunidades %}
+      <ul class="filas">
+        {% for o in oportunidades %}
+        <li class="fila-op">
+          <div class="fila-op-info">
+            <strong>{{ o.titulo }}</strong>
+            <span class="etiqueta etapa-{{ o.etapa }}">{{ nombres_etapa[o.etapa] }}</span>
+          </div>
+          <span class="fila-op-importe">{{ o.importe|euros }}</span>
+          <a class="boton pequeno" href="{{ url_for('oportunidades.editar', oportunidad_id=o.id) }}">Editar</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="vacio-mini">Sin oportunidades todavía. <a href="{{ url_for('oportunidades.nueva', empresa_id=empresa.id) }}">Crear la primera</a></div>
+      {% endif %}
+    </section>
+
+    <section class="panel panel-hist">
+      <header class="panel-cab">
+        <h2>Historial <span class="contador">{{ interacciones|length }}</span></h2>
+        <a class="boton pequeno" href="{{ url_for('interacciones.nueva', empresa_id=empresa.id) }}">+ Nueva interacción</a>
+      </header>
+      {% if interacciones %}
+      <ul class="timeline">
+        {% for i in interacciones %}
+        <li class="tl-item tipo-{{ i.tipo }}">
+          <span class="tl-punto"></span>
+          <div class="tl-cuerpo">
+            <div class="tl-cab">
+              <span class="etiqueta tipo-etq-{{ i.tipo }}">{{ i.tipo|capitalize }}</span>
+              <span class="subtitulo">{{ i.fecha.strftime('%d/%m/%Y') }}{% if i.contacto %} · con {{ i.contacto }}{% endif %}</span>
+              <form method="post" action="{{ url_for('interacciones.eliminar', interaccion_id=i.id) }}" onsubmit="return confirm('¿Eliminar esta interacción?');">
+                <button type="submit" class="icono-borrar" title="Eliminar">×</button>
+              </form>
+            </div>
+            <p>{{ i.descripcion }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="vacio-mini">Aún no has registrado llamadas, correos ni reuniones con esta empresa. <a href="{{ url_for('interacciones.nueva', empresa_id=empresa.id) }}">Anotar la primera</a></div>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="ficha-lateral">
+    <section class="panel panel-cont">
+      <header class="panel-cab">
+        <h2>Contactos <span class="contador">{{ contactos|length }}</span></h2>
+        <a class="boton pequeno" href="{{ url_for('contactos.nuevo', empresa_id=empresa.id) }}">+ Nuevo</a>
+      </header>
+      {% if contactos %}
+      <ul class="personas">
+        {% for c in contactos %}
+        <li class="persona">
+          <div class="persona-avatar">{{ c.nombre[:1]|upper }}</div>
+          <div class="persona-datos">
+            <strong>{{ c.nombre }}</strong>
+            {% if c.cargo %}<span class="subtitulo">{{ c.cargo }}</span>{% endif %}
+            {% if c.email %}<a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
+            {% if c.telefono %}<a href="tel:{{ c.telefono }}">{{ c.telefono }}</a>{% endif %}
+          </div>
+          <div class="persona-acciones">
+            <a class="boton pequeno" href="{{ url_for('contactos.editar', contacto_id=c.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('contactos.eliminar', contacto_id=c.id) }}" onsubmit="return confirm('¿Eliminar este contacto?');">
+              <button type="submit" class="icono-borrar" title="Eliminar">×</button>
+            </form>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="vacio-mini">Aquí van las personas con las que hablas en esta empresa. <a href="{{ url_for('contactos.nuevo', empresa_id=empresa.id) }}">Añadir un contacto</a></div>
+      {% endif %}
+    </section>
+
+    {% if empresa.notas %}
+    <section class="panel panel-notas">
+      <header class="panel-cab"><h2>Notas</h2></header>
+      <p class="notas-empresa">{{ empresa.notas }}</p>
+    </section>
+    {% endif %}
+
+    <section class="zona-peligro-mini">
+      <form method="post" action="{{ url_for('empresas.eliminar', empresa_id=empresa.id) }}"
+            onsubmit="return confirm('Se eliminará la empresa y todos sus contactos, oportunidades e interacciones. ¿Continuar?');">
+        <button type="submit" class="peligro pequeno">Eliminar empresa</button>
+      </form>
+      <span class="subtitulo">Borra también sus contactos, oportunidades e historial.</span>
+    </section>
+  </aside>
+</div>
 {% endblock %}

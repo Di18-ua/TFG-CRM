@@ -1,21 +1,29 @@
 {% extends "base.html" %}
 {% block title %}Nueva interacción{% endblock %}
 {% block content %}
-<h1>Nueva interacción · {{ empresa.nombre }}</h1>
-<form method="post">
+<div class="cabecera"><h1>Nueva interacción · {{ empresa.nombre }}</h1></div>
+<form method="post" class="form-card">
   <label>Tipo *
-    <select name="tipo" required>
-      {% for k, v in tipos.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}
+    <select name="tipo" class="{{ 'invalido' if errores.get('tipo') }}" required>
+      {% for clave, nombre in tipos.items() %}<option value="{{ clave }}" {{ 'selected' if clave == v.get('tipo') }}>{{ nombre }}</option>{% endfor %}
     </select>
+    {% if errores.get('tipo') %}<span class="error">{{ errores.tipo }}</span>{% endif %}
   </label>
-  <label>Fecha * <input type="date" name="fecha" value="{{ hoy }}" required></label>
+  <label>Fecha *
+    <input type="date" name="fecha" value="{{ v.get('fecha') or '' }}" class="{{ 'invalido' if errores.get('fecha') }}" required>
+    {% if errores.get('fecha') %}<span class="error">{{ errores.fecha }}</span>{% endif %}
+  </label>
   <label>Contacto (opcional)
-    <select name="contacto_id">
+    <select name="contacto_id" class="{{ 'invalido' if errores.get('contacto_id') }}">
       <option value="">— ninguno —</option>
-      {% for c in contactos %}<option value="{{ c.id }}">{{ c.nombre }}</option>{% endfor %}
+      {% for c in contactos %}<option value="{{ c.id }}" {{ 'selected' if c.id|string == v.get('contacto_id') }}>{{ c.nombre }}</option>{% endfor %}
     </select>
+    {% if errores.get('contacto_id') %}<span class="error">{{ errores.contacto_id }}</span>{% endif %}
   </label>
-  <label>Descripción * <textarea name="descripcion" rows="4" required></textarea></label>
+  <label>Descripción *
+    <textarea name="descripcion" rows="4" class="{{ 'invalido' if errores.get('descripcion') }}" required>{{ v.get('descripcion') or '' }}</textarea>
+    {% if errores.get('descripcion') %}<span class="error">{{ errores.descripcion }}</span>{% endif %}
+  </label>
   <button type="submit">Guardar</button>
   <a href="{{ url_for('empresas.detalle', empresa_id=empresa.id) }}">Cancelar</a>
 </form>

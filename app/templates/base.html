@@ -3,22 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}CRM{% endblock %}</title>
+  <title>{% block title %}CRM{% endblock %} · CRM</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
   <header class="barra">
-    <span class="logo">CRM</span>
-    {% if session.get('usuario_id') %}
+    <a class="logo" href="{{ url_for('inicio.index') }}">CRM</a>
+    {% if g.usuario %}
     <nav>
-      <a href="/oportunidades">Pipeline</a>
-      <a href="/empresas">Empresas</a>
-      <a href="/logout">Cerrar sesión</a>
+      <a href="{{ url_for('inicio.index') }}" class="{{ 'activo' if request.blueprint == 'inicio' }}">Inicio</a>
+      <a href="{{ url_for('oportunidades.pipeline') }}" class="{{ 'activo' if request.blueprint == 'oportunidades' }}">Pipeline</a>
+      <a href="{{ url_for('empresas.lista') }}" class="{{ 'activo' if request.blueprint in ('empresas', 'contactos', 'interacciones') }}">Empresas</a>
     </nav>
+    <div class="usuario">
+      <span>{{ g.usuario.nombre }}</span>
+      <div class="avatar">{{ g.usuario.nombre[:1]|upper }}</div>
+      <a href="{{ url_for('auth.logout') }}">Salir</a>
+    </div>
     {% endif %}
   </header>
 
-  <main class="contenido">
+  <main class="contenido {% block clase %}{% endblock %}">
     {% with mensajes = get_flashed_messages() %}
       {% for mensaje in mensajes %}
       <p class="mensaje">{{ mensaje }}</p>

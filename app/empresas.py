@@ -45,7 +45,8 @@ def nueva():
     if request.method == "POST":
         datos = leer_formulario()
         if not datos["nombre"]:
-            flash("El nombre de la empresa es obligatorio.")
+            return render_template("empresas/nueva.html", v=datos, errores={
+                "nombre": "El nombre de la empresa es obligatorio."})
         else:
             empresa_id = execute(
                 "INSERT INTO empresa (usuario_id, nombre, sector, telefono, "
@@ -54,7 +55,7 @@ def nueva():
                  datos["telefono"], datos["email"], datos["notas"]))
             flash("Empresa creada.")
             return redirect(url_for("empresas.detalle", empresa_id=empresa_id))
-    return render_template("empresas/nueva.html")
+    return render_template("empresas/nueva.html", v={}, errores={})
 
 
 @bp.route("/<int:empresa_id>")
@@ -63,12 +64,16 @@ def detalle(empresa_id):
     empresa = obtener_empresa(empresa_id)
     contactos = query("SELECT * FROM contacto WHERE empresa_id = %s "
                       "ORDER BY nombre", (empresa_id,))
+    from .oportunidades import NOMBRES_ETAPA  # import local: evita ciclo
+    oportunidades = query("SELECT * FROM oportunidad WHERE empresa_id = %s "
+                          "ORDER BY creado_en DESC", (empresa_id,))
     interacciones = query(
         "SELECT i.*, c.nombre AS contacto FROM interaccion i "
         "LEFT JOIN contacto c ON c.id = i.contacto_id "
         "WHERE i.empresa_id = %s ORDER BY i.fecha DESC, i.id DESC", (empresa_id,))
     return render_template("empresas/detalle.html", empresa=empresa,
-                           contactos=contactos, interacciones=interacciones)
+                           contactos=contactos, interacciones=interacciones,
+                           oportunidades=oportunidades, nombres_etapa=NOMBRES_ETAPA)
 
 
 @bp.route("/<int:empresa_id>/editar", methods=("GET", "POST"))
@@ -78,7 +83,8 @@ def editar(empresa_id):
     if request.method == "POST":
         datos = leer_formulario()
         if not datos["nombre"]:
-            flash("El nombre de la empresa es obligatorio.")
+            return render_template("empresas/editar.html", empresa=empresa, v=datos,
+                                   errores={"nombre": "El nombre de la empresa es obligatorio."})
         else:
             execute("UPDATE empresa SET nombre=%s, sector=%s, telefono=%s, "
                     "email=%s, notas=%s WHERE id=%s",
@@ -86,7 +92,7 @@ def editar(empresa_id):
                      datos["email"], datos["notas"], empresa_id))
             flash("Empresa actualizada.")
             return redirect(url_for("empresas.detalle", empresa_id=empresa_id))
-    return render_template("empresas/editar.html", empresa=empresa)
+    return render_template("empresas/editar.html", empresa=empresa, v=empresa, errores={})
 
 
 @bp.route("/<int:empresa_id>/eliminar", methods=("POST",))

@@ -1,28 +1,45 @@
 {% extends "base.html" %}
 {% block title %}{{ 'Editar' if op else 'Nueva' }} oportunidad{% endblock %}
 {% block content %}
-<h1>{{ 'Editar' if op else 'Nueva' }} oportunidad</h1>
-<form method="post">
-  <label>Título * <input name="titulo" value="{{ op.titulo if op else '' }}" required></label>
+<div class="cabecera"><h1>{{ 'Editar' if op else 'Nueva' }} oportunidad</h1></div>
+<form method="post" class="form-card">
+  <label>Título *
+    <input name="titulo" value="{{ v.get('titulo') or '' }}" class="{{ 'invalido' if errores.get('titulo') }}" required>
+    {% if errores.get('titulo') %}<span class="error">{{ errores.titulo }}</span>{% endif %}
+  </label>
   <label>Empresa *
-    <select name="empresa_id" {{ 'disabled' if op }} required>
+    <select name="empresa_id" {{ 'disabled' if op }} class="{{ 'invalido' if errores.get('empresa_id') }}" required>
       <option value="">— elige —</option>
       {% for e in empresas %}
       <option value="{{ e.id }}" {{ 'selected' if e.id == empresa_sel }}>{{ e.nombre }}</option>
       {% endfor %}
     </select>
+    {% if errores.get('empresa_id') %}<span class="error">{{ errores.empresa_id }}</span>{% endif %}
   </label>
-  <label>Importe (€) <input name="importe" type="number" step="0.01" min="0" value="{{ op.importe if op else 0 }}"></label>
+  <label>Pipeline
+    <select name="pipeline_id">
+      {% for p in pipelines %}<option value="{{ p.id }}" {{ 'selected' if p.id == pipeline_sel }}>{{ p.nombre }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Importe (€)
+    <input name="importe" type="number" step="0.01" min="0" value="{{ v.get('importe', 0) }}" class="{{ 'invalido' if errores.get('importe') }}">
+    {% if errores.get('importe') %}<span class="error">{{ errores.importe }}</span>{% endif %}
+  </label>
   {% if op %}
   <label>Etapa
     <select name="etapa">
-      {% for e in etapas %}<option value="{{ e }}" {{ 'selected' if e == op.etapa }}>{{ nombres[e] }}</option>{% endfor %}
+      {% for e in etapas %}<option value="{{ e }}" {{ 'selected' if e == v.get('etapa') }}>{{ nombres[e] }}</option>{% endfor %}
     </select>
+    {% if errores.get('etapa') %}<span class="error">{{ errores.etapa }}</span>{% endif %}
   </label>
   {% endif %}
-  <label>Notas <textarea name="notas" rows="4">{{ (op.notas or '') if op else '' }}</textarea></label>
+  <label>Próxima acción <input name="proxima_texto" maxlength="160" placeholder="Ej.: Llamar para cerrar presupuesto" value="{{ v.get('proxima_texto') or '' }}"></label>
+  <label>Fecha de la próxima acción
+    <input type="date" name="proxima_fecha" value="{{ v.get('proxima_fecha') or '' }}" class="{{ 'invalido' if errores.get('proxima_fecha') }}">
+    {% if errores.get('proxima_fecha') %}<span class="error">{{ errores.proxima_fecha }}</span>{% endif %}
+  </label>
   <button type="submit">Guardar</button>
-  <a href="{{ url_for('oportunidades.pipeline') }}">Cancelar</a>
+  <a href="{{ url_for('oportunidades.pipeline', pipeline=pipeline_sel) }}">Cancelar</a>
 </form>
 {% if not empresas %}<p>Primero <a href="{{ url_for('empresas.nueva') }}">crea una empresa</a>.</p>{% endif %}
 {% endblock %}

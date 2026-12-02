@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Editar empresa{% endblock %}
 {% block content %}
-<h1>Editar empresa</h1>
-<form method="post">
+<div class="cabecera"><h1>Editar empresa</h1></div>
+<form method="post" class="form-card">
   {% include "empresas/_form.html" %}
   <button type="submit">Guardar cambios</button>
   <a href="{{ url_for('empresas.detalle', empresa_id=empresa.id) }}">Cancelar</a>

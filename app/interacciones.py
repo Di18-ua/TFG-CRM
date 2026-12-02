@@ -19,35 +19,33 @@ def nueva(empresa_id):
     empresa = obtener_empresa(empresa_id)
     contactos = query("SELECT id, nombre FROM contacto WHERE empresa_id = %s "
                       "ORDER BY nombre", (empresa_id,))
+    errores = {}
+    v = {"fecha": date.today().isoformat()}
     if request.method == "POST":
         tipo = request.form.get("tipo")
         fecha = request.form.get("fecha", "")
         descripcion = request.form.get("descripcion", "").strip()
         contacto_id = request.form.get("contacto_id", type=int)
-        error = None
         if tipo not in TIPOS:
-            error = "Elige un tipo de interacción."
-        elif not descripcion:
-            error = "La descripción es obligatoria."
-        else:
-            try:
-                date.fromisoformat(fecha)
-            except ValueError:
-                error = "La fecha no es válida."
-        if error is None and contacto_id and \
-                contacto_id not in [c["id"] for c in contactos]:
-            error = "El contacto no pertenece a esta empresa."
-        if error is None:
+            errores["tipo"] = "Elige un tipo de interacción."
+        try:
+            date.fromisoformat(fecha)
+        except ValueError:
+            errores["fecha"] = "La fecha no es válida."
+        if not descripcion:
+            errores["descripcion"] = "La descripción es obligatoria."
+        if contacto_id and contacto_id not in [c["id"] for c in contactos]:
+            errores["contacto_id"] = "El contacto no pertenece a esta empresa."
+        if not errores:
             execute("INSERT INTO interaccion (usuario_id, empresa_id, contacto_id, "
                     "tipo, fecha, descripcion) VALUES (%s, %s, %s, %s, %s, %s)",
                     (g.usuario["id"], empresa_id, contacto_id or None, tipo,
                      fecha, descripcion))
             flash("Interacción registrada.")
             return redirect(url_for("empresas.detalle", empresa_id=empresa_id))
-        flash(error)
+        v = request.form.to_dict()
     return render_template("interacciones/form.html", empresa=empresa,
-                           contactos=contactos, tipos=TIPOS,
-                           hoy=date.today().isoformat())
+                           contactos=contactos, tipos=TIPOS, v=v, errores=errores)
 
 
 @bp.route("/interacciones/<int:interaccion_id>/eliminar", methods=("POST",))

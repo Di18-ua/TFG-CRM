@@ -1,23 +1,34 @@
 {% extends "base.html" %}
 {% block title %}Empresas{% endblock %}
 {% block content %}
-<h1>Empresas</h1>
+<div class="cabecera">
+  <div><h1>Empresas</h1><p class="subtitulo">Tus clientes y posibles clientes.</p></div>
+  <a class="boton primario" href="{{ url_for('empresas.nueva') }}">+ Nueva empresa</a>
+</div>
 <form method="get" class="busqueda">
   <input name="q" value="{{ q }}" placeholder="Buscar por nombre o sector">
   <button type="submit">Buscar</button>
-  <a href="{{ url_for('empresas.nueva') }}">+ Nueva empresa</a>
+  {% if q %}<a href="{{ url_for('empresas.lista') }}">Limpiar</a>{% endif %}
 </form>
+<div class="card sin-padding">
 {% if empresas %}
-<table>
-  <tr><th>Nombre</th><th>Sector</th><th>Teléfono</th><th>Correo</th></tr>
+<table class="tabla">
+  <thead><tr><th>Nombre</th><th>Sector</th><th>Teléfono</th><th>Correo</th></tr></thead>
+  <tbody>
   {% for e in empresas %}
   <tr>
-    <td><a href="{{ url_for('empresas.detalle', empresa_id=e.id) }}">{{ e.nombre }}</a></td>
-    <td>{{ e.sector or '' }}</td><td>{{ e.telefono or '' }}</td><td>{{ e.email or '' }}</td>
+    <td><a href="{{ url_for('empresas.detalle', empresa_id=e.id) }}"><strong>{{ e.nombre }}</strong></a></td>
+    <td>{% if e.sector %}<span class="etiqueta">{{ e.sector }}</span>{% endif %}</td>
+    <td>{{ e.telefono or '' }}</td><td>{{ e.email or '' }}</td>
   </tr>
   {% endfor %}
+  </tbody>
 </table>
 {% else %}
-<p>No hay empresas{% if q %} que coincidan con la búsqueda{% endif %}.</p>
+<div class="vacio">
+  <p>{% if q %}Ninguna empresa coincide con «{{ q }}».{% else %}Todavía no tienes empresas. Empieza añadiendo la primera.{% endif %}</p>
+  {% if not q %}<a class="boton primario" href="{{ url_for('empresas.nueva') }}">+ Nueva empresa</a>{% endif %}
+</div>
 {% endif %}
+</div>
 {% endblock %}

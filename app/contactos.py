@@ -31,7 +31,9 @@ def nuevo(empresa_id):
     if request.method == "POST":
         datos = leer_formulario()
         if not datos["nombre"]:
-            flash("El nombre del contacto es obligatorio.")
+            return render_template("contactos/form.html", empresa=empresa,
+                                   contacto=None, v=datos, errores={
+                                       "nombre": "El nombre del contacto es obligatorio."})
         else:
             execute("INSERT INTO contacto (usuario_id, empresa_id, nombre, "
                     "cargo, email, telefono) VALUES (%s, %s, %s, %s, %s, %s)",
@@ -39,7 +41,8 @@ def nuevo(empresa_id):
                      datos["cargo"], datos["email"], datos["telefono"]))
             flash("Contacto creado.")
             return redirect(url_for("empresas.detalle", empresa_id=empresa_id))
-    return render_template("contactos/form.html", empresa=empresa, contacto=None)
+    return render_template("contactos/form.html", empresa=empresa, contacto=None,
+                           v={}, errores={})
 
 
 @bp.route("/contactos/<int:contacto_id>/editar", methods=("GET", "POST"))
@@ -50,7 +53,9 @@ def editar(contacto_id):
     if request.method == "POST":
         datos = leer_formulario()
         if not datos["nombre"]:
-            flash("El nombre del contacto es obligatorio.")
+            return render_template("contactos/form.html", empresa=empresa,
+                                   contacto=contacto, v=datos, errores={
+                                       "nombre": "El nombre del contacto es obligatorio."})
         else:
             execute("UPDATE contacto SET nombre=%s, cargo=%s, email=%s, "
                     "telefono=%s WHERE id=%s",
@@ -58,7 +63,8 @@ def editar(contacto_id):
                      datos["telefono"], contacto_id))
             flash("Contacto actualizado.")
             return redirect(url_for("empresas.detalle", empresa_id=empresa["id"]))
-    return render_template("contactos/form.html", empresa=empresa, contacto=contacto)
+    return render_template("contactos/form.html", empresa=empresa, contacto=contacto,
+                           v=contacto, errores={})
 
 
 @bp.route("/contactos/<int:contacto_id>/eliminar", methods=("POST",))

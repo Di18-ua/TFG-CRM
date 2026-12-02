@@ -1,12 +1,23 @@
 {% extends "base.html" %}
 {% block title %}Registro{% endblock %}
 {% block content %}
-<h1>Crear cuenta</h1>
-<form method="post">
-  <label>Nombre <input name="nombre" required></label>
-  <label>Correo <input type="email" name="email" required></label>
-  <label>Contraseña <input type="password" name="password" minlength="6" required></label>
-  <button type="submit">Registrarme</button>
-</form>
-<p>¿Ya tienes cuenta? <a href="{{ url_for('auth.login') }}">Inicia sesión</a></p>
+<div class="acceso">
+  <h1>Crear cuenta</h1>
+  <form method="post" class="form-card">
+    <label>Nombre
+      <input name="nombre" value="{{ v.get('nombre') or '' }}" class="{{ 'invalido' if errores.get('nombre') }}" required autofocus>
+      {% if errores.get('nombre') %}<span class="error">{{ errores.nombre }}</span>{% endif %}
+    </label>
+    <label>Correo
+      <input type="email" name="email" value="{{ v.get('email') or '' }}" class="{{ 'invalido' if errores.get('email') }}" required>
+      {% if errores.get('email') %}<span class="error">{{ errores.email }}</span>{% endif %}
+    </label>
+    <label>Contraseña
+      <input type="password" name="password" minlength="6" class="{{ 'invalido' if errores.get('password') }}" required>
+      {% if errores.get('password') %}<span class="error">{{ errores.password }}</span>{% endif %}
+    </label>
+    <button type="submit">Registrarme</button>
+  </form>
+  <p>¿Ya tienes cuenta? <a href="{{ url_for('auth.login') }}">Inicia sesión</a></p>
+</div>
 {% endblock %}

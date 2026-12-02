@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="hero-fecha">{{ fecha_larga|capitalize }}</p>
+    <h1>{{ saludo }}, {{ g.usuario.nombre.split()[0]|capitalize }}</h1>
+    <p class="subtitulo">
+      {% if n_vencidas or n_hoy %}
+        {% if n_hoy %}Tienes <strong>{{ n_hoy }}</strong> acción{{ 'es' if n_hoy != 1 }} para hoy{% endif %}{% if n_hoy and n_vencidas %} y {% endif %}{% if n_vencidas %}<strong class="rojo">{{ n_vencidas }}</strong> vencida{{ 's' if n_vencidas != 1 }}{% endif %}.
+      {% else %}Estás al día: no tienes acciones para hoy ni vencidas.{% endif %}
+    </p>
+  </div>
+  <div class="acciones">
+    <a class="boton" href="{{ url_for('empresas.nueva') }}">+ Empresa</a>
+    <a class="boton primario" href="{{ url_for('oportunidades.nueva') }}">+ Oportunidad</a>
+  </div>
+</section>
+
+<div class="kpis">
+  <div class="kpi kpi-indigo">
+    <span class="kpi-nombre">Oportunidades abiertas</span>
+    <span class="kpi-valor">{{ abiertas.n }}</span>
+    <span class="kpi-pie">en {{ resumen|length }} pipeline{{ 's' if resumen|length != 1 }}</span>
+  </div>
+  <div class="kpi kpi-ambar">
+    <span class="kpi-nombre">Importe en juego</span>
+    <span class="kpi-valor">{{ abiertas.total|euros }}</span>
+    <span class="kpi-pie">pendiente de cerrar</span>
+  </div>
+  <div class="kpi kpi-verde">
+    <span class="kpi-nombre">Ganado</span>
+    <span class="kpi-valor">{{ ganadas.total|euros }}</span>
+    <span class="kpi-pie">{{ ganadas.n }} venta{{ 's' if ganadas.n != 1 }}{% if tasa_exito is not none %} · {{ tasa_exito }} % de las cerradas{% endif %}</span>
+  </div>
+  <div class="kpi kpi-gris">
+    <span class="kpi-nombre">Cartera</span>
+    <span class="kpi-valor">{{ n_empresas }}</span>
+    <span class="kpi-pie">empresa{{ 's' if n_empresas != 1 }} · {{ n_contactos }} contacto{{ 's' if n_contactos != 1 }}</span>
+  </div>
+</div>
+
+<div class="dos-columnas">
+  <div class="card">
+    <h2>Tu día</h2>
+    {% if acciones %}
+    <ul class="agenda">
+      {% for a in acciones %}
+      <li class="{{ 'vencida' if a.proxima_fecha < hoy else ('hoy' if a.proxima_fecha == hoy else '') }}">
+        <span class="agenda-fecha">{{ a.proxima_fecha.strftime('%d/%m') }}{% if a.proxima_fecha < hoy %}<small>vencida</small>{% elif a.proxima_fecha == hoy %}<small>hoy</small>{% endif %}</span>
+        <span class="agenda-texto"><strong>{{ a.proxima_texto or a.titulo }}</strong><br>
+          <a href="{{ url_for('empresas.detalle', empresa_id=a.empresa_id) }}">{{ a.empresa }}</a> <span class="subtitulo">· {{ a.titulo }}</span></span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="subtitulo">No hay acciones programadas. Añade una fecha al editar una oportunidad.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Por contactar</h2>
+    {% if pendientes %}
+    <ul class="lista-simple">
+      {% for p in pendientes %}
+      <li><strong>{{ p.titulo }}</strong><br><a href="{{ url_for('empresas.detalle', empresa_id=p.empresa_id) }}">{{ p.empresa }}</a></li>
+      {% endfor %}
+    </ul>
+    <a href="{{ url_for('oportunidades.pipeline') }}">Ir al pipeline →</a>
+    {% else %}<p class="subtitulo">No tienes nada pendiente de contactar.</p>{% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Embudo de ventas</h2>
+  {% if total_etapas %}
+  <div class="embudo">
+    {% for e in etapas if por_etapa[e] %}
+    <div class="embudo-seg columna-{{ e }}" style="flex: {{ por_etapa[e] }}" title="{{ nombres[e] }}: {{ por_etapa[e] }}"></div>
+    {% endfor %}
+  </div>
+  <ul class="leyenda">
+    {% for e in etapas %}
+    <li><span class="punto columna-{{ e }}"></span>{{ nombres[e] }} <strong>{{ por_etapa[e] }}</strong></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="subtitulo">Todavía no hay oportunidades. Crea la primera para ver aquí tu embudo.</p>{% endif %}
+</div>
+
+<h2 class="seccion-titulo">Tus pipelines</h2>
+<div class="pipelines-grid">
+  {% for r in resumen %}
+  {% set total = r.abiertas + r.ganadas + r.perdidas %}
+  <a class="pcard" href="{{ url_for('oportunidades.pipeline', pipeline=r.id) }}">
+    <span class="pcard-nombre">{{ r.nombre }}</span>
+    <span class="pcard-importe">{{ r.en_juego|euros }}</span>
+    <span class="pcard-sub">en juego · {{ r.abiertas }} abierta{{ 's' if r.abiertas != 1 }}</span>
+    <div class="mini-barra">
+      {% if total %}
+      <div class="mb-abiertas" style="flex: {{ r.abiertas }}"></div>
+      <div class="mb-ganadas" style="flex: {{ r.ganadas }}"></div>
+      <div class="mb-perdidas" style="flex: {{ r.perdidas }}"></div>
+      {% endif %}
+    </div>
+    <span class="pcard-pie"><span class="verde">{{ r.ganadas }} ganada{{ 's' if r.ganadas != 1 }} · {{ r.importe_ganado|euros }}</span> · <span class="rojo">{{ r.perdidas }} perdida{{ 's' if r.perdidas != 1 }}</span></span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

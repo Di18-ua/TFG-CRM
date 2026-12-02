@@ -39,19 +39,40 @@ CREATE TABLE IF NOT EXISTS contacto (
   FOREIGN KEY (empresa_id) REFERENCES empresa(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS pipeline (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT         NOT NULL,
+  nombre     VARCHAR(80) NOT NULL,
+  creado_en  DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS oportunidad (
   id         INT AUTO_INCREMENT PRIMARY KEY,
   usuario_id INT           NOT NULL,
   empresa_id INT           NOT NULL,
+  pipeline_id INT          NOT NULL,
   titulo     VARCHAR(120)  NOT NULL,
   importe    DECIMAL(10,2) NOT NULL DEFAULT 0,
-  etapa      ENUM('nueva','contactada','propuesta','negociacion','ganada','perdida')
-             NOT NULL DEFAULT 'nueva',
-  notas      TEXT          NULL,
+  etapa      ENUM('pendiente','contactado','interesado','propuesta','ganado','perdido')
+             NOT NULL DEFAULT 'pendiente',
+  proxima_fecha DATE         NULL,
+  proxima_texto VARCHAR(160) NULL,
   creado_en  DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CHECK (importe >= 0),
   FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE,
-  FOREIGN KEY (empresa_id) REFERENCES empresa(id) ON DELETE CASCADE
+  FOREIGN KEY (empresa_id) REFERENCES empresa(id) ON DELETE CASCADE,
+  FOREIGN KEY (pipeline_id) REFERENCES pipeline(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS nota_oportunidad (
+  id             INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id     INT  NOT NULL,
+  oportunidad_id INT  NOT NULL,
+  texto          TEXT NOT NULL,
+  creado_en      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (usuario_id)     REFERENCES usuario(id)     ON DELETE CASCADE,
+  FOREIGN KEY (oportunidad_id) REFERENCES oportunidad(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS interaccion (
