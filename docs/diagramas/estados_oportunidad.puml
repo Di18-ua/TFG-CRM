@@ -1,0 +1,19 @@
+@startuml estados_oportunidad
+[*] --> Pendiente : crear oportunidad
+Pendiente --> Contactado
+Contactado --> Interesado
+Interesado --> Propuesta
+Propuesta --> Ganado
+Propuesta --> Perdido
+Pendiente --> Perdido
+Contactado --> Perdido
+Interesado --> Perdido
+Ganado --> [*]
+Perdido --> [*]
+
+note bottom of Pendiente
+  La etapa puede cambiarse a cualquier otra
+  (arrastrando la tarjeta o desde la ficha).
+  Se muestran las transiciones habituales.
+end note
+@enduml

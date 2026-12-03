@@ -1,67 +1,30 @@
 # Plan de trabajo
 
-Documento vivo: se marca cada casilla al terminar y se commitea.
-Requisitos de referencia: ERS (18 requisitos, 4 módulos). Cada tarea apunta a su RSW/UC.
+Desarrollo iterativo: cada iteración entrega una parte funcional completa (SQL, rutas, plantillas) y se comprueba antes de pasar a la siguiente.
 
-## Flujo de trabajo (para cada requisito)
-1. Leer la ficha del requisito en el ERS (flujo principal, alternativos, pruebas de aceptación).
-2. Escribir la consulta SQL / función en el módulo `app/<modulo>.py`.
-3. Crear la ruta Flask y su plantilla HTML.
-4. Probar a mano los casos de las pruebas de aceptación del ERS.
-5. Marcar la casilla en este fichero y hacer commit (`feat: <requisito>`).
+## Fase 0: preparación
+- [x] Repositorio, estructura de carpetas y entorno
+- [x] Esquema de base de datos (MySQL 8) y script de creación
+- [x] ERS redactado (ampliado durante el desarrollo)
 
-Reglas: un commit por requisito, mensajes en español con prefijo `feat:`, `fix:`, `docs:`, `test:` o `chore:`. Hacer `git push` al terminar cada sesión.
+## Iteraciones
+- [x] **0. Esqueleto**: app Flask, conexión a MySQL, configuración por `.env`
+- [x] **1. Usuarios**: registro, inicio y cierre de sesión, contraseñas con hash
+- [x] **2. Empresas**: alta, edición, borrado, búsqueda y ficha
+- [x] **3. Contactos**: gestión de contactos por empresa
+- [x] **4. Oportunidades**: pipeline Kanban, etapas, importe, arrastrar y soltar
+- [x] **5. Interacciones**: historial de llamadas, correos, reuniones y notas
+- [x] **6. Mejoras**: múltiples pipelines, notas con fecha por oportunidad, próxima acción, panel de inicio con indicadores, rediseño visual unificado
+- [x] **7. Pruebas automáticas** del flujo completo (`tests/test_flujo.py`)
 
-## Fase 0 · Documentación (hecha)
-- [x] ERS (IEEE 830 + UML)
-- [x] Repositorio y estructura de carpetas
-- [ ] Rellenar `docs/diagramas/*.puml` con el Anexo A del ERS
+## Pendiente
+- [ ] Validación: pruebas de aceptación y revisión de requisitos no funcionales
+- [ ] Probar con 2 o 3 usuarios reales
+- [ ] Memoria del TFG
 
-## Iteración 0 · Preparación
-- [x] `db/schema.sql` con las 5 tablas (apartado 4.2 del ERS), con borrado en cascada desde empresa
-- [x] Crear la BD en MySQL y cargar el esquema
-- [x] `app/db.py`: función de conexión
-- [x] `base.html` con barra de navegación y estilos básicos
-
-## Iteración 1 · Acceso (RSW 1.1–1.3)
-- [x] 1.1 Registrarse (UC1)
-- [x] 1.2 Iniciar sesión (UC2)
-- [x] 1.3 Cerrar sesión (UC3)
-- [x] Proteger pantallas privadas (RN-1)
-
-## Iteración 2 · Empresas (RSW 2.1–2.3 y 2.6)
-- [x] 2.1 Crear empresa (UC4)
-- [x] 2.2 Consultar y buscar empresas (UC5)
-- [x] 2.3 Editar empresa (UC6)
-- [x] 2.6 Eliminar empresa y sus datos en cascada (UC15)
-
-## Iteración 3 · Contactos (RSW 2.4, 2.5 y 2.7)
-- [x] 2.4 Crear contacto (UC7)
-- [x] 2.5 Editar contacto (UC8)
-- [x] 2.7 Eliminar contacto (UC16)
-
-## Iteración 4 · Oportunidades (RSW 3.1–3.5)
-- [x] 3.1 Crear oportunidad (UC9)
-- [x] 3.2 Ver pipeline (UC10)
-- [x] 3.3 Cambiar de etapa (UC11)
-- [x] 3.4 Editar oportunidad (UC12)
-- [x] 3.5 Eliminar oportunidad (UC17)
-
-## Iteración 5 · Interacciones (RSW 4.1–4.3)
-- [x] 4.1 Registrar interacción (UC13)
-- [x] 4.2 Consultar historial (UC14)
-- [x] 4.3 Eliminar interacción (UC18)
-
-## Iteración 6 · Validación
-- [ ] Ejecutar todas las pruebas de aceptación del ERS y anotar resultados
-- [ ] Revisar requisitos no funcionales (seguridad, usabilidad)
-- [ ] Probar el prototipo con 2–3 usuarios y anotar su opinión
-- [ ] README final con instrucciones de instalación
-
-## Memoria del TFG (en paralelo)
-- [ ] Introducción y objetivos
-- [ ] Análisis (resumen del ERS)
-- [ ] Diseño (diagramas, base de datos)
-- [ ] Implementación (una sección por iteración)
-- [ ] Pruebas y resultados
-- [ ] Conclusiones y trabajo futuro (ver 2.6 del ERS)
+## Cambios respecto al plan inicial
+- El pipeline pasó de un único tablero a varios por usuario, con selector desplegable.
+- Las notas de oportunidad pasaron de un campo de texto a una lista de notas con fecha.
+- Se añadieron la próxima acción en cada oportunidad y el panel de inicio.
+- Las etapas se renombraron (pendiente, contactado, interesado, propuesta, ganado, perdido).
+- Se descartó el seguimiento diario en Git; se hacen commits por bloques de trabajo.

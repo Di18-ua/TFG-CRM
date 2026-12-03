@@ -1,0 +1,64 @@
+@startuml clases
+skinparam classAttributeIconSize 0
+hide methods
+
+class Usuario {
+  id
+  nombre
+  email
+  password_hash
+  creado_en
+}
+class Empresa {
+  id
+  nombre
+  sector
+  telefono
+  email
+  notas
+  creado_en
+}
+class Contacto {
+  id
+  nombre
+  cargo
+  email
+  telefono
+  creado_en
+}
+class Pipeline {
+  id
+  nombre
+  creado_en
+}
+class Oportunidad {
+  id
+  titulo
+  importe
+  etapa
+  proxima_fecha
+  proxima_texto
+  creado_en
+}
+class NotaOportunidad {
+  id
+  texto
+  creado_en
+}
+class Interaccion {
+  id
+  tipo
+  fecha
+  descripcion
+  creado_en
+}
+
+Usuario "1" *-- "0..*" Empresa
+Usuario "1" *-- "1..*" Pipeline
+Empresa "1" *-- "0..*" Contacto
+Empresa "1" *-- "0..*" Oportunidad
+Empresa "1" *-- "0..*" Interaccion
+Pipeline "1" *-- "0..*" Oportunidad
+Oportunidad "1" *-- "0..*" NotaOportunidad
+Contacto "0..1" <-- "0..*" Interaccion : con
+@enduml
